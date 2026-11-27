@@ -1,25 +1,38 @@
 version: '3'
 rpc:
   listen: 'tcp://127.0.0.1:6002'
+  # for unix socket, you can use the following configuration:
+  # listen: 'unix:///run/roadrunner/rpc.sock'
+  # unix_socket:
+  #   mode: '0660'
+  #   gid: 1001
 server:
   command: 'php ./vendor/bin/roadrunner-worker'
   env:
   - APP_ENV: 'production'
-  - APP_BASE_PATH: 'D:\development\laravel'
   - LARAVEL_OCTANE: '1'
+  - APP_BASE_PATH: 'D:\development\laravel'
+  # for linux, you can use the following configuration:
+  # - APP_BASE_PATH: '/home/hamba/development/laradev'
 http:
   fcgi:
     address: tcp://0.0.0.0:9000
-  address: '127.0.0.1:8000'
-  access_logs: false
-  middleware: [ 'sendfile', 'static' ]
-  static:
-    dir: 'public'
+    # for unix socket, you can use the following configuration:
+    # address: 'unix:///run/roadrunner/fcgi.sock'
+    # unix_socket:
+    #   mode: '0660'
+    #   gid: 1001
   pool:
     num_workers: 2
     max_jobs: 500
     supervisor:
       exec_ttl: 120s
+  # if you want to use http server, you can use the following configuration:
+  # address: '0.0.0.0:8000'
+  # access_logs: false
+  # middleware: [ 'sendfile', 'static' ]
+  # static:
+  #   dir: 'public'
 logs:
   mode: off
   level: debug

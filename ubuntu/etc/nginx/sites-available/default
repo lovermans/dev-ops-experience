@@ -8,7 +8,7 @@ server {
     http2 on;
     server_name localhost;
 
-    root /home/user/dev;
+    root /home/user/development;
 
     index index.html index.htm index.php;
 
