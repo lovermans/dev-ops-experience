@@ -35,7 +35,7 @@ cd
 
 - Mock Somaxconn File
 ```sh
-echo 128 > ~/.somaxconn
+echo 4096 > ~/.somaxconn
 ```
 
 - Go To Laravel Project Directory
@@ -53,7 +53,7 @@ proot -b ~/.somaxconn:/proc/sys/net/core/somaxconn php artisan octane:start --se
 
 - On Your Laravel Project Directory
 ```sh
-echo 128 > /tmp/somaxconn_fake_file_128
+echo 4096 > /tmp/somaxconn_fake_file_4096
 ```
 
 - Patch Roadrunner Binary
@@ -61,7 +61,7 @@ echo 128 > /tmp/somaxconn_fake_file_128
 sed -i 's|/proc/sys/net/core/somaxconn|/tmp/somaxconn_fake_file_128|g' rr
 ```
 
-- Rerun Laravel Octane
+- Rerun Laravel Octane Roadrunner
 ```sh
 php artisan octane:start --server=roadrunner --host=0.0.0.0 --port=8000
 ```
