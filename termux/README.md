@@ -556,7 +556,7 @@ CREATE USER 'your_new_user'@'localhost' IDENTIFIED VIA unix_socket;
 
 - Grant Access To New User
 ```sh
-GRANT ALL PRIVILEGES ON *.* TO 'hamba'@'localhost' WITH GRANT OPTION;
+GRANT ALL PRIVILEGES ON *.* TO 'your_new_user'@'localhost' WITH GRANT OPTION;
 ```
 
 - Reload Access To New User
@@ -592,6 +592,17 @@ FLUSH PRIVILEGES;
 - List All MariaDB User 
 ```sh
 SELECT user, host, password, plugin from mysql.user;
+```
+
+- Env For Laravel 
+```sh
+DB_CONNECTION=mariadb
+DB_SOCKET=/run/mysqld/mysqld.sock
+# DB_HOST=127.0.0.1
+# DB_PORT=3306
+DB_DATABASE=new-database
+DB_USERNAME=your-new-user
+# DB_PASSWORD=
 ```
 
 # Setup VSCode in Proot Distro Ubuntu
